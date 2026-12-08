@@ -375,19 +375,18 @@ let KOC = {}, KOC_NAP = false;
 fetch(KOC_URL+"?all=1").then(r=>r.json()).then(j=>{ if (j.ok) KOC = j.d||{}; KOC_NAP = true; if (!EN) render(); }).catch(()=>{});
 const kocDu = v => v && v.koc && v.koc.filter(o=>o.ten).length >= 1;
 function kocHtml(id){ const v = KOC[id] || {}, k = v.koc || [];
-  return `<div class="blk koc"><div class="lab">4 · Chọn KOC để dựng</div><p class="kn">Nhân viên điền · bên dựng clip làm theo đúng ô này</p>
-  <div class="kl">Clip mẫu</div><input class="k-mau" placeholder="Dán link clip mẫu" value="${esc(v.mau||"")}">
-  ${[0,1,2].map(i=>`<div class="kl">KOC ${i+1}</div><div class="kr"><input class="k-ten" placeholder="Tên KOC" value="${esc((k[i]||{}).ten||"")}"><input class="k-vay" placeholder="Chỉ dùng váy gì (vd: đuôi cá)" value="${esc((k[i]||{}).vay||"")}"></div>`).join("")}
-  <div class="kl">Ghi chú</div><input class="k-ghi" placeholder="Cảnh nào dùng KOC nào…" value="${esc(v.ghi||"")}">
+  return `<div class="blk koc"><div class="lab">4 · KOC để dựng</div>
+  <input class="k-mau" placeholder="Link clip mẫu" value="${esc(v.mau||"")}">
+  ${[0,1,2].map(i=>`<div class="kr"><input class="k-ten" placeholder="KOC ${i+1}" value="${esc((k[i]||{}).ten||"")}"><input class="k-vay" placeholder="Váy gì" value="${esc((k[i]||{}).vay||"")}"></div>`).join("")}
   <div class="kr"><input class="k-ng" placeholder="Người điền" value="${esc(v.nguoi||"")}"><button type="button" class="k-luu">Lưu</button></div>
-  <p class="kt">${v.luc ? `✓ Đã lưu ${esc(v.luc)}${v.nguoi ? " · "+esc(v.nguoi) : ""}` : (KOC_NAP ? "Chưa điền" : "Đang tải…")}</p></div>`; }
+  <p class="kt">${v.luc ? `✓ ${esc(v.luc)}${v.nguoi ? " · "+esc(v.nguoi) : ""}` : ""}</p></div>`; }
 function kocGan(el, id){ const bt = el.querySelector(".k-luu"); if (!bt) return;
   bt.addEventListener("click", ()=>{ const q = c=>[...el.querySelectorAll(c)].map(x=>x.value.trim());
     const ten = q(".k-ten"), vay = q(".k-vay"), t = el.querySelector(".kt");
-    const body = {k:"dla-kb-koc-2026", id, mau:el.querySelector(".k-mau").value.trim(), koc:[0,1,2].map(i=>({ten:ten[i],vay:vay[i]})), ghi:el.querySelector(".k-ghi").value.trim(), nguoi:el.querySelector(".k-ng").value.trim()};
+    const body = {k:"dla-kb-koc-2026", id, mau:el.querySelector(".k-mau").value.trim(), koc:[0,1,2].map(i=>({ten:ten[i],vay:vay[i]})), nguoi:el.querySelector(".k-ng").value.trim()};
     bt.disabled = true; t.textContent = "Đang lưu…";
     fetch(KOC_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(r=>r.json())
-      .then(j=>{ bt.disabled = false; if (!j.ok) throw 0; KOC[id] = j.v; t.textContent = "✓ Đã lưu "+j.v.luc+(j.v.nguoi?" · "+j.v.nguoi:""); const bd = el.querySelector(".kocbadge"); if (bd){ bd.className="kocok"; bd.textContent="✓ Đã chọn KOC"; } })
+      .then(j=>{ bt.disabled = false; if (!j.ok) throw 0; KOC[id] = j.v; t.textContent = "✓ "+j.v.luc+(j.v.nguoi?" · "+j.v.nguoi:""); const bd = el.querySelector(".kocbadge"); if (bd){ bd.className="kocok"; bd.textContent="✓ KOC"; } })
       .catch(()=>{ bt.disabled = false; t.textContent = "Lưu chưa được, bấm Lưu lại"; });
   }); }
 const SUA_KEY = "kb-sua";
@@ -415,7 +414,7 @@ function render(){
       if (opened.has(b.id)) el.open = true;
       el.addEventListener("toggle", ()=> el.open ? opened.add(b.id) : opened.delete(b.id));
       el.innerHTML = `<summary><span class="num">${n}</span>
-        <span class="ttl">${b.ten}<span>${DA_DUNG[b.id] ? `<b class="dung">🎬 Đã dựng clip · ${DA_DUNG[b.id]}</b>` : L("open")}${(!EN && KOC_BAI.has(b.id)) ? (kocDu(KOC[b.id]) ? ` · <b class="kocok">✓ Đã chọn KOC</b>` : ` · <b class="kocbadge">Cần chọn KOC</b>`) : ""}</span></span>
+        <span class="ttl">${b.ten}<span>${DA_DUNG[b.id] ? `<b class="dung">🎬 Đã dựng clip · ${DA_DUNG[b.id]}</b>` : L("open")}${(!EN && KOC_BAI.has(b.id)) ? (kocDu(KOC[b.id]) ? ` · <b class="kocok">✓ KOC</b>` : ` · <b class="kocbadge">Chọn KOC</b>`) : ""}</span></span>
         <span class="chk">${DA_DOC.has(b.id) ? (EN ? "✓ Recorded" : "✓ Đã quay") : (isDone(b.id) ? L("done") : L("notyet"))}</span></summary>
         <div class="cols${(!EN && KOC_BAI.has(b.id)) ? " c4" : ""}"><div class="blk"><div class="lab">${L("read")}${SUA[b.id] ? ` <span class="dasua">${L("edited")}</span>` : ""}</div>${b.ghi ? `<p class="ghi">${b.ghi}</p>` : ""}${NGHI ? `<p class="pzlg"><span class="pz">/</span> nghỉ ngắn lấy hơi · <span class="pz pz2">//</span> nghỉ dài (hết câu)</p>` : ""}<div class="doc">${SUA[b.id] ? SUA[b.id].map(t=>`<p>${esc(t)}</p>`).join("") : b.rows.map(r=>`<p>${nghi(r[0])}</p>`).join("")}</div><div class="suabtn"><button type="button" class="bsua">${L("edit")}</button>${SUA[b.id] ? `<button type="button" class="bgoc">${L("orig")}</button>` : ""}</div></div>
         <div class="blk"><div class="lab">${L("film")}</div><p>${b.vay}</p>${b.mau ? `<a class="mau" href="${b.mau}" target="_blank" rel="noopener">Xem clip mẫu ↗</a>` : ""}</div>
