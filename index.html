@@ -377,7 +377,7 @@ fetch(KOC_URL+"?all=1").then(r=>r.json()).then(j=>{ if (j.ok) KOC = j.d||{}; KOC
 const kocDu = v => v && v.koc && v.koc.filter(o=>o.ten).length >= 1;
 function kocHtml(id){ const v = KOC[id] || {}, k = v.koc || [];
   return `<div class="blk koc"><div class="lab">3 · KOC để dựng</div>
-  <input class="k-mau" placeholder="Link clip mẫu" value="${esc(v.mau||"")}">
+  <input class="k-mau" placeholder="Link clip mẫu viral cùng chủ đề (không có thì bỏ trống)" value="${esc(v.mau||"")}">
   ${[0,1,2].map(i=>`<div class="kr3"><input class="k-ten" placeholder="Tên KOC ${i+1}" value="${esc((k[i]||{}).ten||"")}"><input class="k-vay" placeholder="Mặc váy gì" value="${esc((k[i]||{}).vay||"")}"><input class="k-lu" placeholder="Lưu ý" value="${esc((k[i]||{}).lu||"")}"></div>`).join("")}
   <div class="kr"><input class="k-ng" placeholder="Người điền" value="${esc(v.nguoi||"")}"><button type="button" class="k-luu">Lưu</button></div>
   <p class="kt">${v.luc ? `✓ ${esc(v.luc)}${v.nguoi ? " · "+esc(v.nguoi) : ""}` : ""}</p></div>`; }
