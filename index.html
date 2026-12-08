@@ -84,7 +84,9 @@ details.is-done .chk{color:var(--done);font-weight:600}
 .suabtn button.chinh{background:var(--accent);color:var(--card)}
 .ta{width:100%;box-sizing:border-box;font:inherit;line-height:1.5;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-height:300px}
 @media (prefers-color-scheme:dark){.ghi{background:#3a2422;color:#ffb4ab}.dasua{color:#ffb4ab}}
-.pz{color:#c0392b;font-weight:700;margin:0 .15em}.pz2{margin:0 .25em}.pzlg{font-size:.9em;margin:.4em 0;color:#555}</style>
+.pz{color:#c0392b;font-weight:700;margin:0 .15em}.pz2{margin:0 .25em}.pzlg{font-size:.9em;margin:.4em 0;color:#555}
+.cols.c4{grid-template-columns:1.5fr .9fr .8fr 1.5fr}.blk.koc{background:#fdf4f6}.koc .kr{display:grid;grid-template-columns:1fr 1.3fr;gap:6px}.koc input{width:100%;font:inherit;font-size:14px;padding:7px 9px;border:1px solid #e3c3cc;border-radius:8px;background:#fff;color:inherit;min-width:0}.koc .kn{font-size:12.5px;color:#8a5a66;margin:0}.koc .kl{font-size:13px;font-weight:600;margin-top:2px}.koc button{font:inherit;font-weight:600;padding:8px 14px;border:0;border-radius:8px;background:#c9788c;color:#fff;cursor:pointer;align-self:flex-start}.koc .kt{font-size:12.5px;color:#666}.kocbadge,.kocok{display:inline-block;text-decoration:none;font-weight:600}.kocbadge{color:#c0577a}.kocok{color:#2e7d4f}
+@media (max-width:760px){.cols.c4{grid-template-columns:1fr}}</style>
 </head><body>
 
 
@@ -93,7 +95,6 @@ details.is-done .chk{color:var(--done);font-weight:600}
     <h1 id="h1">Kịch bản Trà đọc</h1>
     <p class="sub" id="sub">Clip người nói @fitting.vay.cuoi · tiếng Việt</p>
   </header>
-  <a class="koc-bar" href="https://docs.google.com/spreadsheets/d/1dZTgQfXoE_Rb3e_zscStxf0CZ2qr2wcAOog_Zq88pkY/edit" target="_blank" rel="noopener" style="display:block;margin:10px auto 14px;max-width:720px;padding:12px 16px;border-radius:12px;background:#fdf1f4;border:1px solid #e8b7c4;color:#3a3f5c;text-decoration:none;line-height:1.5"><b>📋 Sheet chọn KOC · 52 bài chưa dựng</b><br><i style="font-size:.92em">Mỗi bài: dán link clip mẫu · điền 3 KOC + mỗi KOC dùng váy gì</i></a>
   <nav class="tabs" role="tablist"><button type="button" id="tab-tra" data-tab="tra">Trà · tiếng Việt</button><button type="button" id="tab-ena" data-tab="ena">Anna · EN</button><button type="button" id="tab-enb" data-tab="enb">Jwa · EN</button></nav>
 
   <div class="prog">
@@ -367,6 +368,28 @@ const DA_DUNG = {"giam-can":"đăng 4/10", "khong-mau-hong":"đăng 5/10", "cong
 // Bài đã quay + up Drive (Claude kiểm Drive 11/11/2026) → gạch đi.
 const DA_DOC = new Set(["ship-tinh", "giam-can", "khong-mau-hong", "cong-thuc-chon-vay", "thu-vay-rieng-tu", "tu-chon-vay", "mac-8-tieng", "take-care-vay", "vay-thao-ta", "co-dau-gay", "vay-thu-cong", "trai-nghiem-khach", "phu-kien", "vai-rong", "minh-day", "sua-loi-phoi-do", "lung-dai-chan-ngan", "nam-kieu-co-vay", "mat-tron", "eo-banh-mi", "ren-thu-dong", "khong-can-che-khuyet-diem", "thu-vay-mat-moc", "dau-tu-ngay-cuoi", "nho-nhan", "qua-tao", "biet-dang-minh", "than-thai", "anh-tren-mang", "bai-toan-ti-le", "ru-ai-di-thu-vay", "dep-khong-can-co", "trang-kem-mikado", "phong-cach-co-dau", "hang-vay-the-gioi", "chon-dung-la-xinh", "nam-chiec-vay", "khong-loi-mot", "vai-xuoi", "ba-loi-mat-sang", "cong-thuc-phu-kien", "cong-thuc-voan", "thue-vay-6-buoc", "chot-vay-le", "giu-vay-dep", "mang-gi-di-thu", "thu-lan-hai", "thue-hay-may", "cong-thuc-dang-nguoi", "cong-thuc-chieu-cao", "cong-thuc-noi-cuoi", "cong-thuc-gio-cuoi", "cong-thuc-toc", "cong-thuc-hoa", "cong-thuc-vest", "co-dau-bau", "cuoi-nang-nong", "cong-thuc-giay", "hoi-truoc-khi-coc", "thu-bao-nhieu-vay", "hoi-han-3-dieu", "trang-tinh-trang-nga", "t-02", "t-03", "t-04", "t-05", "t-06", "t-07", "t-09", "t-10", "t-11", "t-12", "t-13", "t-14", "t-16", "t-31", "t-33", "en-11", "en-21", "en-33", "en-42", "en-04", "en-13", "en-18", "en-24", "en-28", "en-29", "en-30", "en-32", "en-40", "en-52", "en-54", "en-61", "us-01", "us-02", "us-03", "us-06", "us-08", "us-09", "d-49", "d-39", "d-25", "d-10", "d-15", "d-26", "d-20", "d-17", "d-19", "d-27", "us-13", "us-14", "us-23", "us-24", "us-27", "us-29", "us-30", "us-31"]);
 const isDone = id => DA_DOC.has(id) || !!(st[id] && st[id].done) || !!DA_DUNG[id];
+// Ô chọn KOC (chị Linh 08/12/2026): nhân viên điền clip mẫu + 3 KOC + váy → lưu chung (Apps Script), Claude dựng theo.
+const KOC_URL = "https://script.google.com/macros/s/AKfycbz70hBI88hPwOLs29MiY-EA-GUc2Fir355vzFk7q_j8hWSgJ1KgUHKjn0qUVsUQUDWKow/exec";
+const KOC_BAI = new Set(["cong-thuc-dang-nguoi", "cong-thuc-chieu-cao", "cong-thuc-noi-cuoi", "cong-thuc-gio-cuoi", "cong-thuc-toc", "cong-thuc-hoa", "cong-thuc-vest", "cong-thuc-giay", "hoi-han-3-dieu", "trang-tinh-trang-nga", "t-02", "t-03", "t-05", "t-06", "t-07", "t-09", "t-10", "t-16", "t-31", "t-33", "h16", "h18", "v11", "h19", "h20", "h21", "v13", "v14", "h24", "v15", "v16", "c01", "h26", "h27", "v17", "v18", "h30", "h31", "h32", "v21", "v22", "n02", "n05", "n07", "n08", "n10", "n13", "n14", "n16", "n17", "n18", "n20"]);
+let KOC = {}, KOC_NAP = false;
+fetch(KOC_URL+"?all=1").then(r=>r.json()).then(j=>{ if (j.ok) KOC = j.d||{}; KOC_NAP = true; if (!EN) render(); }).catch(()=>{});
+const kocDu = v => v && v.koc && v.koc.filter(o=>o.ten).length >= 1;
+function kocHtml(id){ const v = KOC[id] || {}, k = v.koc || [];
+  return `<div class="blk koc"><div class="lab">4 · Chọn KOC để dựng</div><p class="kn">Nhân viên điền · bên dựng clip làm theo đúng ô này</p>
+  <div class="kl">Clip mẫu</div><input class="k-mau" placeholder="Dán link clip mẫu" value="${esc(v.mau||"")}">
+  ${[0,1,2].map(i=>`<div class="kl">KOC ${i+1}</div><div class="kr"><input class="k-ten" placeholder="Tên KOC" value="${esc((k[i]||{}).ten||"")}"><input class="k-vay" placeholder="Chỉ dùng váy gì (vd: đuôi cá)" value="${esc((k[i]||{}).vay||"")}"></div>`).join("")}
+  <div class="kl">Ghi chú</div><input class="k-ghi" placeholder="Cảnh nào dùng KOC nào…" value="${esc(v.ghi||"")}">
+  <div class="kr"><input class="k-ng" placeholder="Người điền" value="${esc(v.nguoi||"")}"><button type="button" class="k-luu">Lưu</button></div>
+  <p class="kt">${v.luc ? `✓ Đã lưu ${esc(v.luc)}${v.nguoi ? " · "+esc(v.nguoi) : ""}` : (KOC_NAP ? "Chưa điền" : "Đang tải…")}</p></div>`; }
+function kocGan(el, id){ const bt = el.querySelector(".k-luu"); if (!bt) return;
+  bt.addEventListener("click", ()=>{ const q = c=>[...el.querySelectorAll(c)].map(x=>x.value.trim());
+    const ten = q(".k-ten"), vay = q(".k-vay"), t = el.querySelector(".kt");
+    const body = {k:"dla-kb-koc-2026", id, mau:el.querySelector(".k-mau").value.trim(), koc:[0,1,2].map(i=>({ten:ten[i],vay:vay[i]})), ghi:el.querySelector(".k-ghi").value.trim(), nguoi:el.querySelector(".k-ng").value.trim()};
+    bt.disabled = true; t.textContent = "Đang lưu…";
+    fetch(KOC_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(r=>r.json())
+      .then(j=>{ bt.disabled = false; if (!j.ok) throw 0; KOC[id] = j.v; t.textContent = "✓ Đã lưu "+j.v.luc+(j.v.nguoi?" · "+j.v.nguoi:""); const bd = el.querySelector(".kocbadge"); if (bd){ bd.className="kocok"; bd.textContent="✓ Đã chọn KOC"; } })
+      .catch(()=>{ bt.disabled = false; t.textContent = "Lưu chưa được, bấm Lưu lại"; });
+  }); }
 const SUA_KEY = "kb-sua";
 function docSua(){ try { return JSON.parse(localStorage.getItem(SUA_KEY) || "{}") || {}; } catch(e) { return {}; } }
 function ghiSua(o){ try { localStorage.setItem(SUA_KEY, JSON.stringify(o)); } catch(e) {} }
@@ -392,14 +415,15 @@ function render(){
       if (opened.has(b.id)) el.open = true;
       el.addEventListener("toggle", ()=> el.open ? opened.add(b.id) : opened.delete(b.id));
       el.innerHTML = `<summary><span class="num">${n}</span>
-        <span class="ttl">${b.ten}<span>${DA_DUNG[b.id] ? `<b class="dung">🎬 Đã dựng clip · ${DA_DUNG[b.id]}</b>` : L("open")}</span></span>
+        <span class="ttl">${b.ten}<span>${DA_DUNG[b.id] ? `<b class="dung">🎬 Đã dựng clip · ${DA_DUNG[b.id]}</b>` : L("open")}${(!EN && KOC_BAI.has(b.id)) ? (kocDu(KOC[b.id]) ? ` · <b class="kocok">✓ Đã chọn KOC</b>` : ` · <b class="kocbadge">Cần chọn KOC</b>`) : ""}</span></span>
         <span class="chk">${DA_DOC.has(b.id) ? (EN ? "✓ Recorded" : "✓ Đã quay") : (isDone(b.id) ? L("done") : L("notyet"))}</span></summary>
-        <div class="cols"><div class="blk"><div class="lab">${L("read")}${SUA[b.id] ? ` <span class="dasua">${L("edited")}</span>` : ""}</div>${b.ghi ? `<p class="ghi">${b.ghi}</p>` : ""}${NGHI ? `<p class="pzlg"><span class="pz">/</span> nghỉ ngắn lấy hơi · <span class="pz pz2">//</span> nghỉ dài (hết câu)</p>` : ""}<div class="doc">${SUA[b.id] ? SUA[b.id].map(t=>`<p>${esc(t)}</p>`).join("") : b.rows.map(r=>`<p>${nghi(r[0])}</p>`).join("")}</div><div class="suabtn"><button type="button" class="bsua">${L("edit")}</button>${SUA[b.id] ? `<button type="button" class="bgoc">${L("orig")}</button>` : ""}</div></div>
+        <div class="cols${(!EN && KOC_BAI.has(b.id)) ? " c4" : ""}"><div class="blk"><div class="lab">${L("read")}${SUA[b.id] ? ` <span class="dasua">${L("edited")}</span>` : ""}</div>${b.ghi ? `<p class="ghi">${b.ghi}</p>` : ""}${NGHI ? `<p class="pzlg"><span class="pz">/</span> nghỉ ngắn lấy hơi · <span class="pz pz2">//</span> nghỉ dài (hết câu)</p>` : ""}<div class="doc">${SUA[b.id] ? SUA[b.id].map(t=>`<p>${esc(t)}</p>`).join("") : b.rows.map(r=>`<p>${nghi(r[0])}</p>`).join("")}</div><div class="suabtn"><button type="button" class="bsua">${L("edit")}</button>${SUA[b.id] ? `<button type="button" class="bgoc">${L("orig")}</button>` : ""}</div></div>
         <div class="blk"><div class="lab">${L("film")}</div><p>${b.vay}</p>${b.mau ? `<a class="mau" href="${b.mau}" target="_blank" rel="noopener">Xem clip mẫu ↗</a>` : ""}</div>
         <div class="blk"><div class="lab">${L("send")}</div>
           <p class="fname">${L("fname")} <b>${n} ${b.ten.replace(/[?“”…]/g,"")}</b></p>
           ${(b.folder||FOLDER) ? `<a class="up" href="${b.folder||FOLDER}" target="_blank" rel="noopener">${L("up")}</a>` : `<p>${L("nofolder")}</p>`}
-          <label class="sent"><input type="checkbox" id="s-${b.id}" ${isDone(b.id)?"checked":""}> ${L("chk")}</label></div></div>`;
+          <label class="sent"><input type="checkbox" id="s-${b.id}" ${isDone(b.id)?"checked":""}> ${L("chk")}</label></div>${(!EN && KOC_BAI.has(b.id)) ? kocHtml(b.id) : ""}</div>`;
+      if (!EN && KOC_BAI.has(b.id)) kocGan(el, b.id);
       const cb = el.querySelector(".sent input");
       cb.addEventListener("change", ()=>save(b.id, cb.checked));
       const bs = el.querySelector(".bsua");
