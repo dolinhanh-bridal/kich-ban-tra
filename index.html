@@ -85,7 +85,8 @@ details.is-done .chk{color:var(--done);font-weight:600}
 .ta{width:100%;box-sizing:border-box;font:inherit;line-height:1.5;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-height:300px}
 @media (prefers-color-scheme:dark){.ghi{background:#3a2422;color:#ffb4ab}.dasua{color:#ffb4ab}}
 .pz{color:#c0392b;font-weight:700;margin:0 .15em}.pz2{margin:0 .25em}.pzlg{font-size:.9em;margin:.4em 0;color:#555}
-.cols.c4{grid-template-columns:1.5fr .9fr .8fr 1.5fr}.blk.koc{background:#fdf4f6}.koc .kr{display:grid;grid-template-columns:1fr 1.3fr;gap:6px}.koc input{width:100%;font:inherit;font-size:14px;padding:7px 9px;border:1px solid #e3c3cc;border-radius:8px;background:#fff;color:inherit;min-width:0}.koc .kn{font-size:12.5px;color:#8a5a66;margin:0}.koc .kl{font-size:13px;font-weight:600;margin-top:2px}.koc button{font:inherit;font-weight:600;padding:8px 14px;border:0;border-radius:8px;background:#c9788c;color:#fff;cursor:pointer;align-self:flex-start}.koc .kt{font-size:12.5px;color:#666}.kocbadge,.kocok{display:inline-block;text-decoration:none;font-weight:600}.kocbadge{color:#c0577a}.kocok{color:#2e7d4f}
+.cols.c4{grid-template-columns:1.3fr .8fr .7fr 1.9fr}.blk.koc{background:#fdf4f6}.koc .kr{display:grid;grid-template-columns:1fr 1.3fr;gap:6px}.koc .kr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.koc input{width:100%;font:inherit;font-size:14px;padding:7px 9px;border:1px solid #e3c3cc;border-radius:8px;background:#fff;color:inherit;min-width:0}.koc .kn{font-size:12.5px;color:#8a5a66;margin:0}.koc .kl{font-size:13px;font-weight:600;margin-top:2px}.koc button{font:inherit;font-weight:600;padding:8px 14px;border:0;border-radius:8px;background:#c9788c;color:#fff;cursor:pointer;align-self:flex-start}.koc .kt{font-size:12.5px;color:#666}.kocbadge,.kocok{display:inline-block;text-decoration:none;font-weight:600}.kocbadge{color:#c0577a}.kocok{color:#2e7d4f}
+@media (max-width:1000px){.cols.c4{grid-template-columns:1.5fr .9fr .8fr}.cols.c4 .koc{grid-column:1/-1;border-left:0!important;border-top:1px solid var(--line)}}
 @media (max-width:760px){.cols.c4{grid-template-columns:1fr}}</style>
 </head><body>
 
@@ -377,13 +378,13 @@ const kocDu = v => v && v.koc && v.koc.filter(o=>o.ten).length >= 1;
 function kocHtml(id){ const v = KOC[id] || {}, k = v.koc || [];
   return `<div class="blk koc"><div class="lab">4 · KOC để dựng</div>
   <input class="k-mau" placeholder="Link clip mẫu" value="${esc(v.mau||"")}">
-  ${[0,1,2].map(i=>`<div class="kr"><input class="k-ten" placeholder="KOC ${i+1}" value="${esc((k[i]||{}).ten||"")}"><input class="k-vay" placeholder="Váy gì" value="${esc((k[i]||{}).vay||"")}"></div>`).join("")}
+  ${[0,1,2].map(i=>`<div class="kr3"><input class="k-ten" placeholder="Tên KOC ${i+1}" value="${esc((k[i]||{}).ten||"")}"><input class="k-vay" placeholder="Mặc váy gì" value="${esc((k[i]||{}).vay||"")}"><input class="k-lu" placeholder="Lưu ý" value="${esc((k[i]||{}).lu||"")}"></div>`).join("")}
   <div class="kr"><input class="k-ng" placeholder="Người điền" value="${esc(v.nguoi||"")}"><button type="button" class="k-luu">Lưu</button></div>
   <p class="kt">${v.luc ? `✓ ${esc(v.luc)}${v.nguoi ? " · "+esc(v.nguoi) : ""}` : ""}</p></div>`; }
 function kocGan(el, id){ const bt = el.querySelector(".k-luu"); if (!bt) return;
   bt.addEventListener("click", ()=>{ const q = c=>[...el.querySelectorAll(c)].map(x=>x.value.trim());
-    const ten = q(".k-ten"), vay = q(".k-vay"), t = el.querySelector(".kt");
-    const body = {k:"dla-kb-koc-2026", id, mau:el.querySelector(".k-mau").value.trim(), koc:[0,1,2].map(i=>({ten:ten[i],vay:vay[i]})), nguoi:el.querySelector(".k-ng").value.trim()};
+    const ten = q(".k-ten"), vay = q(".k-vay"), lu = q(".k-lu"), t = el.querySelector(".kt");
+    const body = {k:"dla-kb-koc-2026", id, mau:el.querySelector(".k-mau").value.trim(), koc:[0,1,2].map(i=>({ten:ten[i],vay:vay[i],lu:lu[i]})), nguoi:el.querySelector(".k-ng").value.trim()};
     bt.disabled = true; t.textContent = "Đang lưu…";
     fetch(KOC_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(r=>r.json())
       .then(j=>{ bt.disabled = false; if (!j.ok) throw 0; KOC[id] = j.v; t.textContent = "✓ "+j.v.luc+(j.v.nguoi?" · "+j.v.nguoi:""); const bd = el.querySelector(".kocbadge"); if (bd){ bd.className="kocok"; bd.textContent="✓ KOC"; } })
